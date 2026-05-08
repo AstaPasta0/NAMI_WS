@@ -1,0 +1,31 @@
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    reset_on_time_jump: true  # <--- FIX: Prevents TF Time Travel crash
+    frequency: 20.0
+    two_d_mode: true    # N.A.M.I. is a rover, she doesn't fly.
+    publish_tf: true    # The EKF takes over TF broadcasting
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # 1. WHEEL ENCODERS (Trust only Forward Velocity and Turning Speed)
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, true,
+                   false, false, false]
+
+    # 2. THE IMU (Trust only Turning Speed)
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    
+    # --- The Fix: Stop EKF from arguing with Gazebo Clock resets ---
+    use_control: false

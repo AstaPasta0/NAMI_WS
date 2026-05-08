@@ -1,0 +1,33 @@
+scan_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    scan_filters:
+      # INCREASED THE BLIND ZONE: Now it will delete any laser points of objects she is touching or actively pushing.
+      footprint_filter:
+        type: laser_filters/LaserScanBoxFilter
+        name: footprint_filter
+        params:
+          box_frame: base_link
+          max_x: 0.60
+          max_y: 0.30
+          max_z: 1.0
+          min_x: -0.40
+          min_y: -0.30
+          min_z: -1.0
+          invert: false
+
+      # Filter 1: Median Filter (Removes single-point noise/dust)
+      median_filter:
+        type: laser_filters/LaserMedianFilter
+        name: median_filter
+        params:
+          window: 5
+      # Filter 2: Shadows Filter (Cleans up edges of moving obstacles)
+      shadow_filter:
+        type: laser_filters/LaserScanShadowsFilter
+        name: shadow_filter
+        params:
+          min_angle: 10
+          max_angle: 170
+          neighbors: 20
+          window: 1

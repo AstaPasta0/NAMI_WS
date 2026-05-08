@@ -1,0 +1,299 @@
+<?xml version="1.0"?>
+<robot name="nami_bot">
+
+    <!-- Materials -->
+    <material name="white"><color rgba="0.9 0.9 0.9 1.0"/></material>
+    <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    <material name="orange"><color rgba="1.0 0.4 0.0 1.0"/></material>
+    <material name="dark_grey"><color rgba="0.2 0.2 0.2 1.0"/></material>
+    <material name="yellow"><color rgba="0.9 0.8 0.1 1.0"/></material>
+
+    <!-- Base Footprint -->
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Disaster Rover Chassis (Heavy Duty) -->
+    <link name="base_link">
+        <visual>
+            <!-- Wider, longer, heavier base -->
+            <geometry><box size="0.55 0.35 0.15"/></geometry>
+            <material name="orange"/>
+        </visual>
+        <collision>
+            <geometry><box size="0.55 0.35 0.15"/></geometry>
+        </collision>
+        <inertial>
+            <mass value="15.0"/>
+            <!-- Lowered center of gravity to prevent tipping/wobbling -->
+            <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+            <inertia ixx="0.15" ixy="0.0" ixz="0.0" iyy="0.45" iyz="0.0" izz="0.5"/>
+        </inertial>
+    </link>
+
+    <!-- Front Heavy Bumper -->
+    <link name="front_bumper">
+        <visual>
+            <geometry><box size="0.06 0.38 0.10"/></geometry>
+            <material name="dark_grey"/>
+        </visual>
+        <collision>
+            <geometry><box size="0.06 0.38 0.10"/></geometry>
+        </collision>
+        <inertial>
+            <mass value="2.0"/>
+            <origin xyz="0 0 0"/>
+            <inertia ixx="0.05" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.05"/>
+        </inertial>
+    </link>
+    <joint name="bumper_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="front_bumper"/>
+        <origin xyz="0.305 0 -0.025" rpy="0 0 0"/>
+    </joint>
+
+    <!-- 4-WHEEL DRIVE SYSTEM (Thick Treads, Added Damping) -->
+    <!-- Front Left Wheel -->
+    <link name="front_left_wheel">
+        <visual><geometry><cylinder radius="0.1" length="0.07"/></geometry><material name="black"/></visual>
+        <collision><geometry><cylinder radius="0.1" length="0.07"/></geometry></collision>
+        <inertial><mass value="1.5"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.01"/></inertial>
+    </link>
+    <joint name="fl_wheel_joint" type="continuous">
+        <parent link="base_link"/><child link="front_left_wheel"/>
+        <origin xyz="0.18 0.22 -0.02" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+        <dynamics damping="0.5" friction="0.5"/> <!-- Reduced wobbling! -->
+    </joint>
+
+    <!-- Front Right Wheel -->
+    <link name="front_right_wheel">
+        <visual><geometry><cylinder radius="0.1" length="0.07"/></geometry><material name="black"/></visual>
+        <collision><geometry><cylinder radius="0.1" length="0.07"/></geometry></collision>
+        <inertial><mass value="1.5"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.01"/></inertial>
+    </link>
+    <joint name="fr_wheel_joint" type="continuous">
+        <parent link="base_link"/><child link="front_right_wheel"/>
+        <origin xyz="0.18 -0.22 -0.02" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+        <dynamics damping="0.5" friction="0.5"/>
+    </joint>
+
+    <!-- Rear Left Wheel -->
+    <link name="rear_left_wheel">
+        <visual><geometry><cylinder radius="0.1" length="0.07"/></geometry><material name="black"/></visual>
+        <collision><geometry><cylinder radius="0.1" length="0.07"/></geometry></collision>
+        <inertial><mass value="1.5"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.01"/></inertial>
+    </link>
+    <joint name="rl_wheel_joint" type="continuous">
+        <parent link="base_link"/><child link="rear_left_wheel"/>
+        <origin xyz="-0.18 0.22 -0.02" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+        <dynamics damping="0.5" friction="0.5"/>
+    </joint>
+
+    <!-- Rear Right Wheel -->
+    <link name="rear_right_wheel">
+        <visual><geometry><cylinder radius="0.1" length="0.07"/></geometry><material name="black"/></visual>
+        <collision><geometry><cylinder radius="0.1" length="0.07"/></geometry></collision>
+        <inertial><mass value="1.5"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.01"/></inertial>
+    </link>
+    <joint name="rr_wheel_joint" type="continuous">
+        <parent link="base_link"/><child link="rear_right_wheel"/>
+        <origin xyz="-0.18 -0.22 -0.02" rpy="-1.5708 0 0"/><axis xyz="0 0 1"/>
+        <dynamics damping="0.5" friction="0.5"/>
+    </joint>
+
+    <!-- Sensor Mast (Tower) -->
+    <link name="sensor_mount">
+        <visual><geometry><cylinder radius="0.04" length="0.20"/></geometry><material name="dark_grey"/></visual>
+        <collision><geometry><cylinder radius="0.04" length="0.20"/></geometry></collision>
+        <inertial><mass value="0.5"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.001"/></inertial>
+    </link>
+    <joint name="sensor_mount_joint" type="fixed">
+        <parent link="base_link"/><child link="sensor_mount"/>
+        <origin xyz="0.15 0 0.175" rpy="0 0 0"/> 
+    </joint>
+
+    <!-- 3D Volumetric Sensor Dome (Visually distinct) -->
+    <link name="lidar_link">
+        <visual>
+            <geometry><cylinder radius="0.07" length="0.08"/></geometry>
+            <material name="yellow"/>
+        </visual>
+        <collision><geometry><cylinder radius="0.07" length="0.08"/></geometry></collision>
+        <inertial><mass value="0.3"/><inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.001"/></inertial>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+        <parent link="sensor_mount"/><child link="lidar_link"/>
+        <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    </joint>
+
+    <!-- GAZEBO PHYSICS & PLUGINS -->
+    <gazebo reference="base_link"><material>Gazebo/Orange</material></gazebo>
+    <gazebo reference="front_bumper"><material>Gazebo/DarkGrey</material></gazebo>
+    <gazebo reference="sensor_mount"><material>Gazebo/DarkGrey</material></gazebo>
+    <gazebo reference="lidar_link"><material>Gazebo/Yellow</material></gazebo>
+
+    <!-- Gazebo Wheel Physics (The Fix for the wobbles) -->
+    <!-- Maximum friction applied so she doesn't slip on the floor -->
+    <gazebo reference="front_left_wheel">
+        <material>Gazebo/Black</material>
+        <mu1>1.2</mu1><mu2>1.2</mu2>
+        <kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth>
+    </gazebo>
+    <gazebo reference="front_right_wheel">
+        <material>Gazebo/Black</material>
+        <mu1>1.2</mu1><mu2>1.2</mu2>
+        <kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth>
+    </gazebo>
+    <gazebo reference="rear_left_wheel">
+        <material>Gazebo/Black</material>
+        <mu1>1.2</mu1><mu2>1.2</mu2>
+        <kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth>
+    </gazebo>
+    <gazebo reference="rear_right_wheel">
+        <material>Gazebo/Black</material>
+        <mu1>1.2</mu1><mu2>1.2</mu2>
+        <kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth>
+    </gazebo>
+
+    <!-- 1. SLAM Dedicated 2D Scanner (Hidden visually, physically active) -->
+    <gazebo reference="lidar_link">
+        <sensor name="lidar_2d" type="gpu_lidar">
+            <always_on>true</always_on>
+            <visualize>false</visualize>
+            <update_rate>10</update_rate>
+            <topic>/scan</topic>
+            <gz_frame_id>lidar_link</gz_frame_id>
+            <lidar>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <!-- Increased blind spot to cover new big chassis -->
+                    <min>0.50</min> 
+                    <max>12.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </lidar>
+        </sensor>
+    </gazebo>
+
+    <!-- 2. 360-Degree 3D DISASTER MAPPING LiDAR -->
+    <gazebo reference="lidar_link">
+        <sensor name="lidar_3d" type="gpu_lidar">
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <update_rate>15</update_rate>
+            <topic>/points3d</topic>
+            <gz_frame_id>lidar_link</gz_frame_id>
+            <lidar>
+                <scan>
+                    <horizontal>
+                        <samples>180</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                    <vertical>
+                        <samples>16</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-0.4</min_angle>
+                        <max_angle>0.4</max_angle>
+                    </vertical>
+                </scan>
+                <range>
+                    <min>0.50</min>
+                    <max>15.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </lidar>
+        </sensor>
+    </gazebo>
+
+    <!-- 3. IMU Location -->
+    <gazebo reference="base_link">
+        <sensor name="nami_imu" type="imu">
+            <always_on>true</always_on>
+            <update_rate>50</update_rate>
+            <topic>/imu</topic>
+            <gz_frame_id>base_footprint</gz_frame_id>
+        </sensor>
+    </gazebo>
+
+    <!-- 4. Front-Facing Camera (Restored!) -->
+    <link name="camera_link">
+        <visual><geometry><box size="0.02 0.04 0.02"/></geometry><material name="black"/></visual>
+        <collision><geometry><box size="0.02 0.04 0.02"/></geometry></collision>
+        <inertial><mass value="0.05"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    </link>
+    <joint name="camera_joint" type="fixed">
+        <parent link="sensor_mount"/>
+        <child link="camera_link"/>
+        <origin xyz="0.05 0 0.05" rpy="0 0 0"/>
+    </joint>
+    <gazebo reference="camera_link">
+        <sensor name="nami_camera" type="camera">
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <update_rate>30</update_rate>
+            <topic>/camera/image_raw</topic>
+            <gz_frame_id>camera_link</gz_frame_id>
+            <camera>
+                <horizontal_fov>1.5</horizontal_fov> <!-- Wide-angle view -->
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>100</far>
+                </clip>
+            </camera>
+        </sensor>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+        <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"></plugin>
+        
+        <!-- THE FIX FOR THE RED TEXT: This publishes the wheel angles so they connect to the TF tree! -->
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <topic>/joint_states</topic>
+            <joint_name>fl_wheel_joint</joint_name>
+            <joint_name>fr_wheel_joint</joint_name>
+            <joint_name>rl_wheel_joint</joint_name>
+            <joint_name>rr_wheel_joint</joint_name>
+        </plugin>
+
+        <!-- Overhauled Physics Plugin for Control -->
+        <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+            <left_joint>fl_wheel_joint</left_joint>
+            <left_joint>rl_wheel_joint</left_joint>
+            <right_joint>fr_wheel_joint</right_joint>
+            <right_joint>rr_wheel_joint</right_joint>
+            <wheel_separation>0.44</wheel_separation>
+            <wheel_radius>0.1</wheel_radius>
+            
+            <!-- Torque and acceleration limits to stop jerking -->
+            <max_linear_acceleration>1.5</max_linear_acceleration>
+            <max_angular_acceleration>2.0</max_angular_acceleration>
+            
+            <topic>/cmd_vel</topic>
+            <odom_topic>/odom</odom_topic>
+            <!-- Raised odometry rate to give EKF more stability -->
+            <odom_publish_frequency>50</odom_publish_frequency>
+            <frame_id>odom</frame_id>
+            <child_frame_id>base_footprint</child_frame_id>
+        </plugin>
+    </gazebo>
+</robot>
